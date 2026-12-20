@@ -1,1 +1,106 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebrahimi AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ padding:20px;text-align:center;
+ background:#172b43;border-bottom:1px solid #34506b;
+}
+header h2{margin:0;color:#65d6c0}
+header p{font-size:12px;color:#bdc9d8}
+main{max-width:700px;margin:auto;padding:15px}
+#chat{
+ height:65vh;overflow-y:auto;
+ padding:12px;background:#172335;
+ border-radius:14px;
+}
+.msg{
+ padding:12px;margin:10px 0;
+ border-radius:12px;line-height:1.9;
+ white-space:pre-wrap;
+}
+.user{background:#245c62;margin-right:35px}
+.bot{background:#293b55;margin-left:35px}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{
+ flex:1;min-width:0;padding:14px;
+ border:0;border-radius:10px;font-size:15px;
+}
+button{
+ background:#35bca5;color:#10202a;
+ border:0;border-radius:10px;padding:12px;
+ font-weight:bold;
+}
+#status{text-align:center;color:#aebdce;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>Ebrahimi AI</h2>
+<p>دستیار هوشمند فارسی، دری و انگلیسی</p>
+</header>
+<main>
+<div id="chat">
+<div class="msg bot">سلام! به Ebrahimi AI خوش آمدید.
+من دستیار آزمایشی شما هستم.
+چطور می‌توانم کمک کنم؟</div>
+</div>
+<div class="controls">
+<input id="message" placeholder="پیام خود را بنویسید..." />
+<button onclick="sendMessage()">ارسال</button>
+</div>
+<p id="status">نسخه آزمایشی آفلاین</p>
+</main>
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function reply(text){
+ const t=text.toLowerCase().trim();
+ if(/سلام|درود|hello|hi/.test(t))
+ return "سلام! خوش آمدید. چطور می‌توانم کمک کنم؟";
+ if(t.includes("لعل"))
+ return "لعل و سرجنگل از مناطق ولایت غور افغانستان است.";
+ if(t.includes("افغانستان"))
+ return "افغانستان کشوری در قلب آسیا است. درباره کدام موضوع آن می‌خواهید بدانید؟";
+ if(t.includes("نامت"))
+ return "نام من Ebrahimi AI است.";
+ if(t.includes("انگلیسی"))
+ return "برای شروع انگلیسی، روزانه چند واژه و جمله ساده تمرین می‌کنیم.";
+ if(t.includes("خوبی"))
+ return "ممنون! آماده کمک هستم.";
+ return "پیام شما دریافت شد. این نسخه هنوز به موتور هوش مصنوعی آنلاین متصل نیست.";
+}
+
+function sendMessage(){
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ input.value="";
+ addMessage(reply(text),"bot");
+ input.focus();
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
